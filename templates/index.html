@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校園版卡卡頌</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="start-screen" class="overlay">
+  <div class="card start-card">
+    <h1>校園版卡卡頌</h1>
+    <p class="sub">拼出紅樓、誠正大樓、中山館、文薈樓、麗文書局，派米寶佔領校園！</p>
+    <label>玩家 ① 名稱 <input id="name1" maxlength="12" autocomplete="off" placeholder="例如：小明"></label>
+    <label>玩家 ② 名稱 <input id="name2" maxlength="12" autocomplete="off" placeholder="例如：小華"></label>
+    <div id="start-error" class="error" role="alert"></div>
+    <button id="btn-start" class="btn primary">開始遊戲</button>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div id="scoreboard">
+    <div class="pcard" id="pcard0"></div>
+    <div class="center-info"><div id="round-info"></div><div id="turn-info"></div><div id="deck-info"></div></div>
+    <div class="pcard" id="pcard1"></div>
+  </div>
+
+  <div id="top-right">
+    <button id="btn-reset-cam" class="btn small">重設視角</button>
+    <button id="btn-mute" class="btn small">音效：開</button>
+  </div>
+
+  <div id="hand-panel" class="card">
+    <div class="hand-head"><b>手牌</b><span id="phase-label"></span></div>
+    <div id="hand-wrap"><canvas id="hand-canvas" width="240" height="190"></canvas></div>
+    <div id="edge-info"></div>
+  </div>
+
+  <div id="controls" class="card">
+    <div class="row" id="row-draw"><button id="btn-draw" class="btn primary">抽牌</button></div>
+    <div class="row" id="row-rotate">
+      <span class="lbl">旋轉</span>
+      <button class="btn small rot" data-angle="0">0°</button>
+      <button class="btn small rot" data-angle="90">90°</button>
+      <button class="btn small rot" data-angle="180">180°</button>
+      <button class="btn small rot" data-angle="270">270°</button>
+      <button id="btn-cw" class="btn small">順時針 ⟳</button>
+      <button id="btn-discard" class="btn small warn">放棄此牌 (q)</button>
+    </div>
+    <div class="row" id="row-coords"><span class="lbl">可放座標</span><span id="coord-list"></span></div>
+    <div class="row" id="row-meeple">
+      <button id="btn-meeple-yes" class="btn primary">放置米寶</button>
+      <button id="btn-meeple-no" class="btn">不放米寶，結束回合</button>
+    </div>
+  </div>
+
+  <div id="message" role="status"></div>
+  <div id="banner"></div>
+  <div id="ticker"></div>
+</div>
+
+<div id="result-screen" class="overlay" hidden><div class="card result-card" id="result-body"></div></div>
+
+<script src="/static/vendor/three.min.js"></script>
+<script src="/static/vendor/OrbitControls.js"></script>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/audio.js"></script>
+<script src="/static/js/models.js"></script>
+<script src="/static/js/effects.js"></script>
+<script src="/static/js/animations.js"></script>
+<script src="/static/js/camera.js"></script>
+<script src="/static/js/scene.js"></script>
+<script src="/static/js/ui.js"></script>
+<script src="/static/js/main.js"></script>
+</body>
+</html>
